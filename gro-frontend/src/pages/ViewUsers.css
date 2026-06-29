@@ -1,0 +1,268 @@
+/* ============================
+   View Users Page
+============================ */
+
+.view-card{
+    width:95%;
+    max-width:1400px;
+    margin:40px auto;
+    background:#fff;
+    border-radius:18px;
+    padding:30px;
+    box-shadow:0 15px 35px rgba(0,0,0,.12);
+}
+
+/* Header */
+
+.table-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:25px;
+    flex-wrap:wrap;
+    gap:15px;
+}
+
+.table-header h3{
+    font-size:26px;
+    color:#2d3748;
+    font-weight:600;
+}
+
+.table-actions{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    flex-wrap:wrap;
+}
+
+.search-box,
+.sort-box{
+
+    height:44px;
+
+    padding:0 15px;
+
+    border:1px solid #ddd;
+
+    border-radius:10px;
+
+    font-size:15px;
+
+    outline:none;
+
+}
+
+.search-box{
+
+    width:250px;
+
+}
+
+.search-box:focus,
+.sort-box:focus{
+
+    border-color:#4f46e5;
+
+}
+
+.add-btn{
+
+    width:auto !important;
+
+    padding:0 22px;
+
+    height:44px;
+
+    border:none;
+
+    background:#4f46e5;
+
+    color:white;
+
+    border-radius:10px;
+
+}
+
+.add-btn:hover{
+
+    background:#4338ca;
+
+}
+
+/* Table */
+
+.table-container{
+
+    width:100%;
+
+    overflow-x:auto;
+
+}
+
+.user-table{
+
+    width:100%;
+
+    min-width:1050px;
+
+    border-collapse:collapse;
+
+}
+
+.user-table thead{
+
+    background:#4f46e5;
+
+}
+
+.user-table th{
+
+    color:#fff;
+
+    padding:16px;
+
+    text-align:left;
+
+    font-size:15px;
+
+    white-space:nowrap;
+
+}
+
+.user-table td{
+
+    padding:16px;
+
+    color:#4b5563;
+
+    font-size:15px;
+
+    border-bottom:1px solid #eee;
+
+    vertical-align:middle;
+
+}
+
+.user-table tbody tr:hover{
+
+    background:#f8f9ff;
+
+}
+
+/* Action buttons */
+
+.action-buttons{
+
+    display:flex;
+
+    gap:10px;
+
+    justify-content:center;
+
+}
+
+.edit-btn{
+
+    width:80px !important;
+
+    height:38px;
+
+    background:#f59e0b;
+
+    color:#fff;
+
+    border:none;
+
+    border-radius:8px;
+
+}
+
+.edit-btn:hover{
+
+    background:#d97706;
+
+}
+
+.delete-btn{
+
+    width:80px !important;
+
+    height:38px;
+
+    background:#ef4444;
+
+    color:white;
+
+    border:none;
+
+    border-radius:8px;
+
+}
+
+.delete-btn:hover{
+
+    background:#dc2626;
+
+}
+
+/* No data */
+
+.no-data{
+
+    text-align:center;
+
+    padding:40px;
+
+    color:#777;
+
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+
+.view-card{
+
+    width:98%;
+
+    padding:20px;
+
+}
+
+.table-header{
+
+    flex-direction:column;
+
+    align-items:flex-start;
+
+}
+
+.table-actions{
+
+    width:100%;
+
+}
+
+.search-box{
+
+    width:100%;
+
+}
+
+.sort-box{
+
+    width:180px;
+
+}
+
+}
+
+
+
+
+
+
+
+
+
