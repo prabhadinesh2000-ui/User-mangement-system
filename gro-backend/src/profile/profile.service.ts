@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { db } from 'src/database/database';
+import * as bcrypt from 'bcrypt';
 
 
 @Injectable()
@@ -14,6 +15,8 @@ export class ProfileService {
 
      async AddUser(user: any) {
 
+    const saltRounds = 10;
+     const encryptedPassword = await bcrypt.hash(user.password, saltRounds); //password encrypt and stores
     const query = `
       INSERT INTO users
       (
@@ -36,7 +39,7 @@ export class ProfileService {
       user.account,
       user.fullname,
       user.email,
-      user.password,
+      encryptedPassword,
       user.phone,
       user.gender,
       user.dob,

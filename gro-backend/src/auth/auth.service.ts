@@ -1,6 +1,7 @@
 import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { db } from '../database/database';
+import * as bcrypt from 'bcrypt';
 
 @Injectable()
 export class AuthService {
@@ -19,9 +20,12 @@ export class AuthService {
 
     const user = rows[0];
 
-    if (user.password !== password) {
+  const isPasswordValid = await bcrypt.compare(password, user.password);
+
+    if (!isPasswordValid) {
       throw new UnauthorizedException('Invalid email or password');
     }
+
     console.log(user,"user logged in");
     const payload = {
       userId: user.user_id,
