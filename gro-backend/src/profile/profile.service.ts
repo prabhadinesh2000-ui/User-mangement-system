@@ -73,6 +73,11 @@ export class ProfileService {
 
 
     async editUser(body: any) {
+
+    const saltRounds = 10;
+     const encryptedPassword = await bcrypt.hash(body.password, saltRounds); //password encrypt and stores
+ 
+
         try {
           const {
             user_id,
@@ -98,7 +103,7 @@ export class ProfileService {
               fullname,
               email,
               address,
-              password,
+              encryptedPassword,
               phone,
               user_id,
             ],

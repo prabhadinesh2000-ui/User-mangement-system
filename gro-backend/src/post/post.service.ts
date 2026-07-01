@@ -6,8 +6,6 @@ export class PostService {
 
   async ViewPost() {
 
-            // const [rows]: any = await db.query(`SELECT * from posts`,[]);
-            // return rows;
             const [rows]: any = await db.query(`
                                       SELECT
                                           p.id,
@@ -15,13 +13,14 @@ export class PostService {
                                           p.description,
                                           p.image,
                                           p.status,
+                                          u.email,
                                           DATE_FORMAT(p.created_at, '%d %b %Y %h:%i %p') AS created_at,
                                           DATE_FORMAT(p.updated_at, '%d %b %Y %h:%i %p') AS updated_at,
                                           p.created_by,
                                           u.fullname AS post_by
                                       FROM posts p
                                       INNER JOIN users u
-                                          ON p.created_by = u.user_id
+                                          ON p.created_by = u.user_id and p.status=1  
                                       ORDER BY p.created_at DESC
                                       `);
                                     //return rows;
@@ -52,6 +51,7 @@ export class PostService {
             result.push({
               id: row.id,
               post_by: row.post_by,
+              post_by_email:row.email,
               title: row.title,
               description: row.description,
               created_at: row.created_at,
@@ -95,6 +95,7 @@ return result;
   }
   }
 
+  
 
  async addcomment(body: any){
   try{
@@ -119,9 +120,7 @@ return result;
   }
 }
 
-
-
-      async toggleLike(body: any) {
+async toggleLike(body: any) {
           try {
                 const [result]: any = await db.query(
           `SELECT * 
@@ -167,5 +166,49 @@ return result;
     };
   }
 }
+async deletePost(body: any) {
+    try {
+      const { postId, userId } = body;
+ 
+      const [postRows]: any = await db.query(
+        `SELECT id from posts where id = ? AND created_by = ?`,
+        [postId, userId]
+      );
+ 
+      if (postRows.length === 0) {
+        return {
+           success: false,
+          message: 'Post not not created by you, you cant delete this post',
+        };
+      }
+ 
+      await db.query(
+        `DELETE FROM post_comments WHERE done_post = ?`, 
+        [postId] //delete all likes and comments
+      );
+ 
+      await db.query(
+        `update posts set status = 0 where id = ?`, 
+        [postId] //make inactive post
+      );
+ 
+      return {
+         success: true,
+        message: 'Post deleted successfully',
+      };
+    } 
+    catch (error) {
+      console.log(error);
+      return {
+        success: false,
+          message: 'Failed to delete post',
+        error: error,
+      };
+    }
+  }
+
+
+
+
 
 }

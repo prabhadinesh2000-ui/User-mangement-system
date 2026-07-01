@@ -59,3 +59,22 @@ export const addcomment = async (payload) => {
     );
 
 };
+
+
+
+
+export const deletePost = async (payload) => {
+
+
+     const token = sessionStorage.getItem("token");
+  const response = await API.post(
+        "/post/deletePost",
+        payload,
+        {
+            headers: {
+                "auth-token": token
+            }
+        }
+    );
+
+};

@@ -39,6 +39,12 @@ constructor(private readonly postservice: PostService) {}
     return this.postservice.addcomment(body);
 
   }
+
+  @Post('deletePost')
+  @UseGuards(JwtAuthGuard)
+  async deletePost(@Body() body: any) {
+  return this.postservice.deletePost(body);
+}
   
 
 }
